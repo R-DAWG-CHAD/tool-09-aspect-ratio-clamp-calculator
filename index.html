@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Clamp & Aspect Ratio Calculator | Zero-Login Free Tool</title>
+  <meta name="description" content="Generate responsive CSS clamp() formulas for fluid typography and element scaling. Calculate aspect ratio dimensions (16:9, 4:3, 21:9) and screen PPI/DPI density instantly.">
+  <meta name="keywords" content="css clamp calculator, aspect ratio solver, fluid typography generator, screen ppi calculator, responsive css clamp font size, modern web design tool">
+  <link rel="canonical" href="https://cssclamp.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cssclamp.app/">
+  <meta property="og:title" content="CSS Clamp & Aspect Ratio Calculator">
+  <meta property="og:description" content="Generate fluid CSS clamp() expressions and calculate aspect ratio dimensions for responsive web design.">
+
+  <!-- JSON-LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "CSS Clamp & Aspect Ratio Calculator",
+    "url": "https://cssclamp.app/",
+    "description": "Zero-login developer tool for calculating fluid CSS clamp() values and responsive aspect ratios.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <header class="navbar">
+    <div class="logo">
+      <span class="icon">📐</span>
+      <span class="title">Responsive Clamp Lab</span>
+    </div>
+    <div class="badge">CSS3 Modern Spec Engine</div>
+  </header>
+
+  <main class="container">
+    <header class="hero">
+      <h1>CSS Clamp & Aspect Ratio Calculator</h1>
+      <p>Generate exact, fluid CSS <code>clamp(min, preferred, max)</code> formulas for typography and container sizing. Calculate missing aspect ratio dimensions and screen pixel density (PPI).</p>
+    </header>
+
+    <div class="grid">
+      <!-- Left Panel: CSS Clamp Generator -->
+      <section class="card glass-panel">
+        <h2><span class="step-num">1</span> Fluid CSS clamp() Generator</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="minFontSize">Minimum Size (px)</label>
+            <input type="number" id="minFontSize" value="16" min="8" max="100">
+          </div>
+          <div class="form-group">
+            <label for="maxFontSize">Maximum Size (px)</label>
+            <input type="number" id="maxFontSize" value="32" min="10" max="200">
+          </div>
+        </div>
+
+        <div class="form-row margin-top">
+          <div class="form-group">
+            <label for="minViewport">Min Viewport Width (px)</label>
+            <input type="number" id="minViewport" value="375" min="200" max="1200">
+          </div>
+          <div class="form-group">
+            <label for="maxViewport">Max Viewport Width (px)</label>
+            <input type="number" id="maxViewport" value="1440" min="600" max="3840">
+          </div>
+        </div>
+
+        <div class="form-group margin-top">
+          <label for="rootFontSize">Root Font Size (px)</label>
+          <input type="number" id="rootFontSize" value="16" min="10" max="24">
+        </div>
+
+        <div class="result-code-box margin-top">
+          <div class="code-header">
+            <span>Generated CSS Code:</span>
+            <button id="btnCopyClamp" class="btn btn-sm btn-accent">📋 Copy CSS</button>
+          </div>
+          <textarea id="clampOutput" readonly rows="3" class="code-font"></textarea>
+        </div>
+      </section>
+
+      <!-- Right Panel: Aspect Ratio & PPI Solver -->
+      <section class="card glass-panel results-section">
+        <h2><span class="step-num">2</span> Aspect Ratio & Dimension Solver</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="ratioPreset">Standard Ratios</label>
+            <select id="ratioPreset">
+              <option value="16:9" selected>16:9 Widescreen (Video)</option>
+              <option value="4:3">4:3 Standard Monitor</option>
+              <option value="1:1">1:1 Square (Instagram)</option>
+              <option value="21:9">21:9 Ultrawide</option>
+              <option value="9:16">9:16 Vertical (Reels/TikTok)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="knownDimension">Known Side</label>
+            <select id="knownDimension">
+              <option value="width" selected>Width Known -> Solve Height</option>
+              <option value="height">Height Known -> Solve Width</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row margin-top">
+          <div class="form-group">
+            <label for="inputWidth">Width (px)</label>
+            <input type="number" id="inputWidth" value="1920" min="1">
+          </div>
+          <div class="form-group">
+            <label for="inputHeight">Height (px)</label>
+            <input type="number" id="inputHeight" value="1080" min="1">
+          </div>
+        </div>
+
+        <h2><span class="step-num">3</span> Display PPI / DPI Density</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="screenDiagonal">Screen Diagonal (Inches)</label>
+            <input type="number" id="screenDiagonal" value="27" min="3" max="100" step="0.5">
+          </div>
+          <div class="form-group">
+            <label>Calculated Density</label>
+            <div class="highlight-ppi" id="ppiDisplay">81.59 PPI</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Live Preview Box -->
+    <section class="card glass-panel margin-top-lg">
+      <h2>Live Fluid Font Size Preview</h2>
+      <p class="preview-sub">Resize browser window to observe fluid text scale in real-time:</p>
+      <div class="fluid-preview-container">
+        <h3 id="fluidPreviewHeading" style="font-size: clamp(1rem, 0.4718rem + 1.5023vw, 2rem);">Fluid Typography Scaling Live</h3>
+        <span id="currentComputedFontSize" class="computed-tag">Computed: 24px</span>
+      </div>
+    </section>
+
+    <!-- SEO Informational Article Section -->
+    <article class="card glass-panel seo-content">
+      <h2>Understanding Modern CSS fluid typography using clamp()</h2>
+      <p>The CSS <code>clamp()</code> function takes three parameters: a minimum value, a preferred value, and a maximum value. It enables text and layout components to scale linearly relative to the viewport width (using <code>vw</code> units) without requiring complex media query breakpoints.</p>
+
+      <h3>Mathematical Formula for CSS Clamp:</h3>
+      <div class="code-block">
+        <code>slope = (maxSize - minSize) / (maxViewport - minViewport)</code><br>
+        <code>yAxisIntersection = -minViewport * slope + minSize</code><br>
+        <code>clamp(minSize, yAxisIntersection + (slope * 100)vw, maxSize)</code>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Responsive Clamp Lab. Free Zero-Login CSS Engine.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
